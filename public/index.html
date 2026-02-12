@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get dynamically generated GitHub stats on your READMEs!">
+    <title>GitHub Readme Stats - Dynamically Generated Stats for Your GitHub README</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+        
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .badge {
+            height: 20px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-tertiary {
+            background: #ed8936;
+            color: white;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .feature p {
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+        
+        .demo-section {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .demo-section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+        
+        .demo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .demo-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .demo-card img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+        }
+        
+        .powered-by {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .powered-by img {
+            height: 30px;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="https://res.cloudinary.com/anuraghazra/image/upload/v1594908242/logo_ccswme.svg" alt="GitHub Readme Stats Logo" class="logo">
+            <h1>GitHub Readme Stats</h1>
+            <p class="subtitle">Get dynamically generated GitHub stats on your READMEs!</p>
+            
+            <div class="badges">
+                <img src="https://github.com/anuraghazra/github-readme-stats/workflows/Test/badge.svg" alt="Tests Passing" class="badge">
+                <img src="https://img.shields.io/github/contributors/anuraghazra/github-readme-stats" alt="GitHub Contributors" class="badge">
+                <img src="https://codecov.io/gh/anuraghazra/github-readme-stats/branch/master/graph/badge.svg" alt="Tests Coverage" class="badge">
+                <img src="https://img.shields.io/github/issues/anuraghazra/github-readme-stats?color=0088ff" alt="Issues" class="badge">
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="https://github.com/anuraghazra/github-readme-stats" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+                <a href="https://github.com/anuraghazra/github-readme-stats#github-stats-card" class="btn btn-secondary" target="_blank" rel="noopener">Get Started</a>
+                <a href="https://github.com/anuraghazra/github-readme-stats#deploy-on-your-own" class="btn btn-tertiary" target="_blank" rel="noopener">Deploy Your Own</a>
+            </div>
+        </header>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>📊 Dynamic Stats</h3>
+                <p>Display your GitHub statistics including stars, commits, PRs, issues, and contributions dynamically.</p>
+            </div>
+            <div class="feature">
+                <h3>🎨 Customizable Themes</h3>
+                <p>Choose from 20+ pre-built themes or create your own with custom colors and styles.</p>
+            </div>
+            <div class="feature">
+                <h3>🌐 Multiple Languages</h3>
+                <p>Support for multiple languages and automatic detection of your most used programming languages.</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ Fast & Reliable</h3>
+                <p>Powered by Vercel's edge network for blazing fast performance worldwide.</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Privacy Focused</h3>
+                <p>Your data is never stored. All stats are fetched in real-time from GitHub's public API.</p>
+            </div>
+            <div class="feature">
+                <h3>📱 Responsive</h3>
+                <p>Cards automatically adjust to fit your README layout perfectly on all devices.</p>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>Live Demo Examples</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h3>GitHub Stats Card</h3>
+                    <img src="https://github-readme-stats.vercel.app/api?username=anuraghazra&show_icons=true&theme=radical" alt="GitHub Stats Demo">
+                    <div class="code-block">
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME)</div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>Top Languages Card</h3>
+                    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=anuraghazra&layout=compact&theme=radical" alt="Top Languages Demo">
+                    <div class="code-block">
+![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>Quick Start</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Copy and paste this into your GitHub profile README:</p>
+            <div class="code-block" style="max-width: 800px; margin: 0 auto;">
+[![GitHub Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=radical)]
+(https://github.com/anuraghazra/github-readme-stats)
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #718096;">
+                Replace <strong>YOUR_USERNAME</strong> with your GitHub username
+            </p>
+        </div>
+        
+        <footer>
+            <p>Created with ❤️ by <a href="https://github.com/anuraghazra" target="_blank" rel="noopener" style="color: #667eea; text-decoration: none;">Anurag Hazra</a></p>
+            <p style="margin-top: 10px;">
+                <a href="https://github.com/anuraghazra/github-readme-stats/blob/master/LICENSE" target="_blank" rel="noopener" style="color: #718096; text-decoration: none;">MIT License</a> | 
+                <a href="https://github.com/anuraghazra/github-readme-stats/issues" target="_blank" rel="noopener" style="color: #718096; text-decoration: none;">Report Issues</a> | 
+                <a href="https://github.com/anuraghazra/github-readme-stats/discussions" target="_blank" rel="noopener" style="color: #718096; text-decoration: none;">Discussions</a>
+            </p>
+            <div class="powered-by">
+                <span>Powered by</span>
+                <img src="/powered-by-vercel.svg" alt="Powered by Vercel">
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
