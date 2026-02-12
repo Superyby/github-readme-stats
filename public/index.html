@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Readme Stats - API</title>
+    <meta
+      name="description"
+      content="Dynamically generate stats for your GitHub readme"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          Cantarell, sans-serif;
+        line-height: 1.6;
+        color: #24292e;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        max-width: 800px;
+        width: 100%;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #24292e;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        color: #586069;
+        margin-bottom: 30px;
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #24292e;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e1e4e8;
+      }
+
+      .api-list {
+        list-style: none;
+      }
+
+      .api-list li {
+        padding: 12px 0;
+        border-bottom: 1px solid #e1e4e8;
+      }
+
+      .api-list li:last-child {
+        border-bottom: none;
+      }
+
+      .api-link {
+        color: #0366d6;
+        text-decoration: none;
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 14px;
+      }
+
+      .api-link:hover {
+        text-decoration: underline;
+      }
+
+      .description {
+        color: #586069;
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      .cta {
+        background: #2ea44f;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+
+      .cta:hover {
+        background: #2c974b;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e1e4e8;
+        color: #586069;
+        font-size: 14px;
+      }
+
+      .footer a {
+        color: #0366d6;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <svg
+          class="logo"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="100" height="100" fill="#667eea" rx="15" />
+          <text
+            x="50"
+            y="70"
+            font-size="60"
+            font-weight="bold"
+            fill="white"
+            text-anchor="middle"
+          >
+            G
+          </text>
+        </svg>
+        <h1>GitHub Readme Stats</h1>
+        <p class="subtitle">
+          Dynamically generate stats for your GitHub readme
+        </p>
+        <a
+          href="https://github.com/anuraghazra/github-readme-stats"
+          class="cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Documentation
+        </a>
+      </div>
+
+      <div class="section">
+        <h2>Available API Endpoints</h2>
+        <ul class="api-list">
+          <li>
+            <a href="/api" class="api-link">/api</a>
+            <div class="description">Generate GitHub stats card</div>
+          </li>
+          <li>
+            <a href="/api/top-langs" class="api-link">/api/top-langs</a>
+            <div class="description">Generate top languages card</div>
+          </li>
+          <li>
+            <a href="/api/pin" class="api-link">/api/pin</a>
+            <div class="description">Generate repository pin card</div>
+          </li>
+          <li>
+            <a href="/api/wakatime" class="api-link">/api/wakatime</a>
+            <div class="description">Generate WakaTime stats card</div>
+          </li>
+          <li>
+            <a href="/api/gist" class="api-link">/api/gist</a>
+            <div class="description">Generate GitHub gist card</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Getting Started</h2>
+        <p class="description">
+          To use these APIs, you need to provide query parameters as specified
+          in the
+          <a
+            href="https://github.com/anuraghazra/github-readme-stats#readme"
+            target="_blank"
+            rel="noopener noreferrer"
+            >documentation</a
+          >. All endpoints return SVG images that can be embedded directly in
+          your README files.
+        </p>
+      </div>
+
+      <div class="footer">
+        <p>
+          Built with ❤️ by
+          <a
+            href="https://github.com/anuraghazra"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Anurag Hazra</a
+          >
+        </p>
+        <p style="margin-top: 10px">
+          <a
+            href="https://vercel.com?utm_source=github_readme_stats_team&utm_campaign=oss"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Powered by Vercel
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+      window.si =
+        window.si ||
+        function () {
+          (window.siq = window.siq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+  </body>
+</html>
